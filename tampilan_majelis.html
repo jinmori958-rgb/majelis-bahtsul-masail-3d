@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Majelis Bahtsul Masail 3D - 4 Mazhab</title>
+<link rel="stylesheet" href="/gaya_majelis.css">
+<script src="/three.min.js"></script>
+<script src="/OrbitControls.js"></script>
+</head>
+<body>
+<div class="header">
+  <h1>🕌 Majelis Bahtsul Masail 3D — Sidang Fikih 4 Mazhab</h1>
+  <p>Simulasi Ruang Sidang 3D Pixar-Style: Moderator • 4 Delegasi Mazhab • Mujtahid (Anti-Talfiq) • Katib / Notulen</p>
+</div>
+
+<div class="container">
+  <div id="majelis-stage">
+    <div class="hall-top-bar">
+      <span class="hall-badge">⚜️ SIDANG 3D BAHTSUL MASAIL</span>
+      <span class="cam-hint">🖱️ Geser: Putar • Scroll: Zoom</span>
+    </div>
+
+    <div id="canvas-3d-container">
+      <div class="overlay-topik">
+        <span>POKOK BAHASAN (TASHAWWUR)</span>
+        <div id="topik-3d-arab">في انتظار طرح المسألة...</div>
+      </div>
+    </div>
+
+    <div class="notulensi-bar" id="live-notulensi">
+      🎙️ <b>Jalannya Sidang:</b> Menunggu persoalan diajukan...
+    </div>
+  </div>
+
+  <div class="chat-card">
+    <div class="chat-top-header">
+      <div class="bot-profile">
+        <span class="bot-avatar">🕌</span>
+        <div>
+          <strong>Sekretariat Majelis Fatwa AI</strong>
+          <small id="status-online">● Siap Bersidang (74 Kitab Induk)</small>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-clear" onclick="bukaDaftarArsip()">📚 Arsip Sidang</button>
+        <button class="btn-clear" onclick="bersihkanChat()">↻ Sesi Baru</button>
+      </div>
+    </div>
+
+    <div id="chat-box">
+      <div class="msg-welcome">
+        <b>Assalamu'alaikum Warahmatullahi Wabarakatuh.</b><br>
+        Silakan ajukan persoalan hukum Islam Anda atau pilih topik cepat di bawah. Tim 4 Bahits Mazhab, Mujtahid (Anti-Talfiq), dan Notulen akan menyidangkannya secara langsung.
+      </div>
+    </div>
+
+    <div class="quick-chips" id="quick-chips">
+      <button class="chip" onclick="pilihContoh('Bagaimana hukum jual beli dropship menurut fikih 4 mazhab?')">📦 Jual Beli Dropship</button>
+      <button class="chip" onclick="pilihContoh('Apa hukum trading saham dan investasi pasar modal?')">📈 Trading Saham</button>
+      <button class="chip" onclick="pilihContoh('Bagaimana hukum memelihara anjing penjaga rumah?')">🐕 Memelihara Anjing</button>
+      <button class="chip" onclick="pilihContoh('Bagaimana hukum zakat penghasilan profesi bulanan?')">💰 Zakat Profesi</button>
+    </div>
+
+    <div class="input-area">
+      <textarea id="pertanyaan" placeholder="Tulis pertanyaan fikih... (Tekan Enter untuk kirim, Shift+Enter baris baru)" onkeydown="cekEnter(event)"></textarea>
+      <button id="btn-kirim" onclick="kirimPertanyaan()">Kirim ➤</button>
+    </div>
+  </div>
+</div>
+
+<script src="/karakter_3d.js"></script>
+<script src="/panggung_3d.js"></script>
+<script src="/kartu_fatwa.js"></script>
+<script src="/logika_majelis.js"></script>
+</body>
+</html>
